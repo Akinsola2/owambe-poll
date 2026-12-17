@@ -1,69 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="party-page">
+      <header className="site-header">
+        <Link aria-label="Owambe Polls home" className="brand" href="/">
+          <span aria-hidden="true" className="brand-mark">
+            <svg fill="none" viewBox="0 0 32 32">
+              <path d="M16 2c1.7 7.3 2.7 8.3 10 10-7.3 1.7-8.3 2.7-10 10-1.7-7.3-2.7-8.3-10-10 7.3-1.7 8.3-2.7 10-10Z" />
+              <circle cx="16" cy="12" r="2" />
+            </svg>
+          </span>
+          <span>owambe<span className="brand-light">polls</span></span>
+        </Link>
+        <Link className="host-link" href="/login">
+          Host log in <span aria-hidden="true">↗</span>
+        </Link>
+      </header>
+
+      <section aria-labelledby="hero-title" className="hero">
+        <div aria-hidden="true" className="confetti confetti-one">✳</div>
+        <div aria-hidden="true" className="confetti confetti-two">✦</div>
+        <div aria-hidden="true" className="confetti confetti-three">✳</div>
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="live-dot" /> THE PARTY HAS A SAY</p>
+          <h1 id="hero-title">Owambe<br /><span>Polls</span><i aria-hidden="true">.</i></h1>
+          <p className="hero-description">
+            Make a poll. Show the QR code. Watch the votes roll in.
+          </p>
+          <Link className="start-button" href="/dashboard">
+            Start a poll <span aria-hidden="true">↗</span>
+          </Link>
+          <p className="no-signup">
+            <span aria-hidden="true">✦</span> Guests vote with one tap. No sign-up needed.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div aria-label="Example live poll results" className="poll-preview">
+          <div className="preview-topline">
+            <span className="preview-live"><span className="live-dot" /> LIVE POLL</span>
+            <span className="preview-menu" aria-hidden="true">•••</span>
+          </div>
+          <p className="preview-kicker">SETTLE IT ON THE DANCE FLOOR</p>
+          <h2>Whose jollof<br />wins tonight?</h2>
+          <div className="vote-results">
+            <div className="vote-option">
+              <div className="vote-label"><span>Nigerian</span><strong>58%</strong></div>
+              <div className="vote-track"><span className="vote-fill fill-orange" style={{ width: "58%" }} /></div>
+            </div>
+            <div className="vote-option">
+              <div className="vote-label"><span>Ghanaian</span><strong>29%</strong></div>
+              <div className="vote-track"><span className="vote-fill fill-yellow" style={{ width: "29%" }} /></div>
+            </div>
+            <div className="vote-option">
+              <div className="vote-label"><span>Mama Put</span><strong>13%</strong></div>
+              <div className="vote-track"><span className="vote-fill fill-teal" style={{ width: "13%" }} /></div>
+            </div>
+          </div>
+          <div className="preview-footer">
+            <span><span className="avatar-stack"><i>J</i><i>A</i><i>K</i></span> The room has spoken</span>
+            <strong>24 votes</strong>
+          </div>
+          <div aria-hidden="true" className="vote-sticker">YOUR<br />VOTE<br /><span>COUNTS!</span></div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="party-footer">
+        <span>GOOD FOOD. GREAT MUSIC. EVERYONE GETS A VOTE.</span>
+        <span className="footer-note"><i aria-hidden="true">✦</i> Made for the moments that bring us together</span>
+      </footer>
+    </main>
   );
 }
