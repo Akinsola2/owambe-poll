@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logOut } from "@/app/actions";
@@ -15,6 +16,7 @@ type Poll = {
 };
 
 async function AccountBar() {
+  await io();
   const supabase = await createClient();
   const {
     data: { user },
@@ -56,6 +58,7 @@ async function AccountBar() {
 }
 
 async function PollList() {
+  await io();
   const supabase = await createClient();
   const {
     data: { user },
